@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10x10 マスゲーム</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        .game-area {
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        canvas {
+            border: 2px solid #333;
+            cursor: pointer;
+            background-color: #fff;
+        }
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .color-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .color-button {
+            width: 80px;
+            height: 50px;
+            border: 3px solid #333;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+        .color-button:hover {
+            transform: scale(1.05);
+        }
+        .color-button.selected {
+            border-width: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        .color-red {
+            background-color: #ff0000;
+            color: white;
+        }
+        .color-blue {
+            background-color: #0000ff;
+            color: white;
+        }
+        .color-green {
+            background-color: #00ff00;
+            color: black;
+        }
+        .color-black {
+            background-color: #000000;
+            color: white;
+        }
+        .reset-button {
+            width: 80px;
+            height: 50px;
+            background-color: #666;
+            color: white;
+            border: 3px solid #333;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+        .reset-button:hover {
+            transform: scale(1.05);
+            background-color: #777;
+        }
+        .screenshot-button {
+            width: 80px;
+            height: 50px;
+            background-color: #4CAF50;
+            color: white;
+            border: 3px solid #333;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+        .screenshot-button:hover {
+            transform: scale(1.05);
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-area">
+            <h1>10x10 マスゲーム</h1>
+            <canvas id="gameCanvas"></canvas>
+        </div>
+        <div class="control-panel">
+            <div class="color-buttons">
+                <button class="color-button color-red selected" data-color="1">赤</button>
+                <button class="color-button color-blue" data-color="2">青</button>
+                <button class="color-button color-green" data-color="3">緑</button>
+                <button class="color-button color-black" data-color="0">黒</button>
+            </div>
+            <button class="reset-button" id="resetButton">リセット</button>
+            <button class="screenshot-button" id="screenshotButton">スクリーン<br>ショット</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
+

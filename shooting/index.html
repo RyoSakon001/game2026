@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>シューティングゲーム</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+        }
+        .game-container {
+            position: relative;
+            display: inline-block;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #000;
+            display: block;
+        }
+        #startButton {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 30px;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: #4CAF50;
+            color: white;
+            border: 3px solid #333;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 10;
+            transition: transform 0.1s;
+        }
+        #startButton:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            background-color: #45a049;
+        }
+        #startButton:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+        #startButton.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <button id="startButton">スタート</button>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
+
